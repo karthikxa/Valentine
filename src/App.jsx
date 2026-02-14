@@ -5,10 +5,19 @@ import lovesvg2 from "./assets/Love In The Air SVG Cut File.svg";
 export default function Page() {
   const [noCount, setNoCount] = useState(0);
   const [yesPressed, setYesPressed] = useState(false);
+  const [noButtonPosition, setNoButtonPosition] = useState({ top: "0px", left: "0px" });
+  const [isMoved, setIsMoved] = useState(false);
   const yesButtonSize = noCount * 20 + 16;
 
   const handleNoClick = () => {
     setNoCount(noCount + 1);
+  };
+
+  const moveButton = () => {
+    const newX = Math.floor(Math.random() * (window.innerWidth - 200));
+    const newY = Math.floor(Math.random() * (window.innerHeight - 100));
+    setNoButtonPosition({ top: `${newY}px`, left: `${newX}px` });
+    setIsMoved(true);
   };
 
   const getNoButtonText = () => {
@@ -43,7 +52,7 @@ export default function Page() {
         <>
           <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" />
           <div className="text-4xl md:text-6xl font-bold my-4">
-            Ok Yayyyyy!!!
+            Ok Yayyyyy!!! Bj eppo tharuva?
           </div>
         </>
       ) : (
@@ -72,30 +81,17 @@ export default function Page() {
               Yes
             </button>
             <button
+              onMouseOver={moveButton}
+              onTouchStart={moveButton}
+              style={isMoved ? { position: "absolute", top: noButtonPosition.top, left: noButtonPosition.left } : {}}
               onClick={handleNoClick}
-              className=" bg-rose-500 hover:bg-rose-600 rounded-lg text-white font-bold py-2 px-4"
+              className=" bg-rose-500 hover:bg-rose-600 rounded-lg text-white font-bold py-2 px-4 transition-all duration-200"
             >
               {noCount === 0 ? "No" : getNoButtonText()}
             </button>
           </div>
         </>
       )}
-      <Footer />
     </div>
   );
 }
-
-const Footer = () => {
-  return (
-    <a
-      className="fixed bottom-2 right-2 backdrop-blur-md opacity-80 hover:opacity-95 border p-1 rounded border-rose-300"
-      href="https://github.com/Xeven777/valentine"
-      target="__blank"
-    >
-      Made with{" "}
-      <span role="img" aria-label="heart">
-        ❤️
-      </span>
-    </a>
-  );
-};
